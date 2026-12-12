@@ -1,0 +1,414 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>شهر کوچولوی هم‌نهشت‌ها</title>
+<meta name="claude:search" content="بازی آموزشی فارسی ریاضی هفتم درباره هم‌نهشتی شکل‌ها با پنج مرحله و بیش از بیست‌وپنج فعالیت تعاملی: کشیدن و رها کردن، چرخاندن، تقارن و کاشی‌کاری. طراحی کارتونی پاستلی به سبک Clay و Kawaii، مناسب گوشی و تبلت.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: one centred column, big clay cards, sticky progress header, tap-friendly 56px buttons */
+:root{
+  color-scheme:light;
+  --bg:#FFF4F9; --bg2:#E9F6FF; --ink:#4A3B6B; --ink2:#7B6C9C;
+  --pink:#FFB3C9; --pink-d:#E88AA8; --mint:#A9E8CF; --mint-d:#6DC9A3;
+  --sky:#A8D8FF; --sky-d:#6FB4EE; --lemon:#FFE59A; --lemon-d:#F0C45A;
+  --lilac:#D4C2FF; --lilac-d:#A98BEB; --peach:#FFCBA8; --peach-d:#EE9F70;
+  --card:#FFFFFF; --good:#3DBE8B; --bad:#EE6A7D;
+  --font:'Vazirmatn',Tahoma,'Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 55%,#FFF9E8 100%);background-attachment:fixed;background-color:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.8;direction:rtl;min-height:100vh;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px;overflow-x:hidden}
+#app{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+.clay{background:var(--card);border-radius:28px;padding:18px;box-shadow:0 8px 0 rgba(169,139,235,.28),0 18px 30px rgba(120,100,170,.14),inset 0 -5px 0 rgba(169,139,235,.10),inset 0 5px 0 #fff}
+.btn{font-family:inherit;font-size:1.05rem;font-weight:800;color:var(--ink);border:0;cursor:pointer;min-height:56px;padding:10px 22px;border-radius:22px;background:var(--lemon);box-shadow:0 6px 0 var(--lemon-d),inset 0 4px 0 rgba(255,255,255,.7);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--lemon-d),inset 0 4px 0 rgba(255,255,255,.7)}
+.btn:focus-visible,.chip:focus-visible,.pick:focus-visible{outline:4px solid var(--lilac-d);outline-offset:3px}
+.btn.pink{background:var(--pink);box-shadow:0 6px 0 var(--pink-d),inset 0 4px 0 rgba(255,255,255,.7)}
+.btn.pink:active{box-shadow:0 1px 0 var(--pink-d),inset 0 4px 0 rgba(255,255,255,.7)}
+.btn.mint{background:var(--mint);box-shadow:0 6px 0 var(--mint-d),inset 0 4px 0 rgba(255,255,255,.7)}
+.btn.mint:active{box-shadow:0 1px 0 var(--mint-d),inset 0 4px 0 rgba(255,255,255,.7)}
+.btn.sky{background:var(--sky);box-shadow:0 6px 0 var(--sky-d),inset 0 4px 0 rgba(255,255,255,.7)}
+.btn.sky:active{box-shadow:0 1px 0 var(--sky-d),inset 0 4px 0 rgba(255,255,255,.7)}
+.btn.big{font-size:1.25rem;min-height:64px;padding:12px 34px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.center{text-align:center}
+.muted{color:var(--ink2);font-size:.9rem}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-direction:column;gap:8px;padding:10px 14px;border-radius:24px;background:rgba(255,255,255,.92);box-shadow:0 6px 0 rgba(169,139,235,.22),inset 0 4px 0 #fff;backdrop-filter:blur(6px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
+.top .line{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:.95rem}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 12px;border-radius:99px;background:var(--lemon);box-shadow:inset 0 3px 0 rgba(255,255,255,.7)}
+.bar{height:16px;border-radius:99px;background:#EFE8FF;overflow:hidden;box-shadow:inset 0 3px 0 rgba(120,100,170,.18)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--lilac),var(--sky));transition:width .5s}
+/* question */
+.qtitle{font-size:1.25rem;font-weight:900;line-height:1.7}
+.qtype{display:inline-block;font-size:.8rem;font-weight:800;padding:0 12px;border-radius:99px;background:var(--lilac);margin-bottom:6px}
+.stagebox{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+svg.fig{display:block;width:100%;height:auto;max-height:340px;touch-action:none;background:linear-gradient(180deg,#F6FBFF,#FFF);border-radius:22px;box-shadow:inset 0 4px 0 rgba(120,100,170,.10)}
+.clayshape{filter:drop-shadow(0 4px 0 rgba(90,70,140,.22))}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.pick{font-family:inherit;border:0;cursor:pointer;background:#fff;border-radius:22px;padding:8px;min-height:56px;font-weight:800;font-size:1.05rem;color:var(--ink);box-shadow:0 5px 0 rgba(169,139,235,.35),inset 0 4px 0 #fff,0 0 0 3px #F0E9FF;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;transition:transform .1s}
+.pick:active{transform:translateY(4px)}
+.pick.sel{background:#FFF3C9;box-shadow:0 5px 0 var(--lemon-d),0 0 0 4px var(--lemon-d)}
+.pick.good{background:#D9F6E8;box-shadow:0 5px 0 var(--mint-d),0 0 0 4px var(--good)}
+.pick.badc{background:#FFE0E5;box-shadow:0 5px 0 var(--pink-d),0 0 0 4px var(--bad)}
+.pick svg{width:100%;height:auto;max-height:120px}
+.chip{font-family:inherit;font-weight:800;font-size:1.05rem;padding:8px 18px;min-height:52px;border-radius:20px;background:var(--sky);color:var(--ink);box-shadow:0 5px 0 var(--sky-d),inset 0 4px 0 rgba(255,255,255,.7);touch-action:none;user-select:none;cursor:grab;display:inline-flex;align-items:center;justify-content:center;border:0}
+.chip.drag{position:fixed;z-index:50;pointer-events:none;transform:scale(1.08) rotate(-3deg);opacity:.95}
+.slot{min-width:92px;min-height:64px;border-radius:20px;border:3px dashed var(--lilac-d);background:#FAF6FF;display:flex;align-items:center;justify-content:center;padding:4px;font-weight:800}
+.slot.over{background:#EFE3FF;border-style:solid}
+.slot.filled{border-style:solid;border-color:var(--sky-d);background:#fff}
+.pair{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.fb{border-radius:22px;padding:12px 16px;font-weight:700;display:flex;gap:12px;align-items:center;animation:pop .35s}
+.fb.ok{background:#D9F6E8;box-shadow:inset 0 0 0 3px var(--mint-d)}
+.fb.no{background:#FFE9ED;box-shadow:inset 0 0 0 3px var(--pink-d)}
+.fb svg{flex:none;width:56px;height:56px}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.stars{letter-spacing:2px;font-size:1.3rem;color:var(--lemon-d)}
+.stars .off{color:#E5DDF3}
+.lesson ul{margin:8px 0 0;padding:0 22px 0 0;display:flex;flex-direction:column;gap:6px}
+.title{font-size:2.1rem;font-weight:900;line-height:1.4}
+.input{font-family:inherit;font-size:1.15rem;width:100%;min-height:58px;border-radius:22px;border:3px solid var(--lilac);padding:8px 18px;color:var(--ink);background:#FDFBFF;box-shadow:inset 0 4px 0 rgba(120,100,170,.10);text-align:center}
+.input:focus{outline:4px solid var(--lilac-d);outline-offset:2px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat div{border-radius:22px;padding:10px;text-align:center;font-weight:800;background:var(--bg2);box-shadow:inset 0 4px 0 #fff}
+.stat b{display:block;font-size:1.6rem;font-weight:900}
+.stgrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;border-radius:18px;background:#FBF7FF;font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:#A98BEB}
+.credit{font-size:.85rem;color:var(--ink2);text-align:center}
+.range-lbl{font-weight:800;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+</style>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+document.documentElement.lang='fa';document.documentElement.dir='rtl';
+const app=document.getElementById('app');
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const COL=[['#FFB3C9','#E88AA8'],['#A9E8CF','#6DC9A3'],['#A8D8FF','#6FB4EE'],['#FFE59A','#F0C45A'],['#D4C2FF','#A98BEB'],['#FFCBA8','#EE9F70']];
+const INK='#4A3B6B';
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}
+ kids.flat().forEach(c=>{if(c!=null)e.append(c.nodeType?c:document.createTextNode(c))});return e}
+/* ---------- geometry helpers ---------- */
+const cen=p=>{const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]);return[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]};
+function xf(pts,o){o=Object.assign({x:0,y:0,rot:0,flip:false,s:1,sx:1},o);const[cx,cy]=cen(pts),r=o.rot*Math.PI/180,co=Math.cos(r),si=Math.sin(r);
+ return pts.map(([px,py])=>{let a=(px-cx)*o.s*o.sx*(o.flip?-1:1),b=(py-cy)*o.s;return[o.x+a*co-b*si,o.y+a*si+b*co]})}
+const pstr=p=>p.map(a=>a[0].toFixed(1)+','+a[1].toFixed(1)).join(' ');
+function SH(pts,c,o,extra){return`<polygon class="clayshape" points="${pstr(xf(pts,o))}" fill="${COL[c][0]}" stroke="${COL[c][1]}" stroke-width="3" stroke-linejoin="round" ${extra||''}/>`}
+function ghost(pts,o){return`<polygon points="${pstr(xf(pts,o))}" fill="rgba(169,139,235,.12)" stroke="#A98BEB" stroke-width="3" stroke-dasharray="8 6" stroke-linejoin="round"/>`}
+const svg=(vb,inner,extra)=>`<svg class="fig" viewBox="${vb}" ${extra||''}>${inner}</svg>`;
+const mini=(vb,inner)=>`<svg viewBox="${vb}">${inner}</svg>`;
+const F=[[0,0],[40,0],[40,14],[14,14],[14,30],[34,30],[34,44],[14,44],[14,80],[0,80]];
+const HS=[[0,30],[30,0],[60,30],[60,70],[0,70]];
+const LS=[[0,0],[50,0],[50,20],[20,20],[20,50],[0,50]];
+const txt=(x,y,t,sz,fill,anc)=>`<text x="${x}" y="${y}" font-size="${sz||16}" font-weight="800" fill="${fill||INK}" text-anchor="${anc||'middle'}" font-family="Vazirmatn,Tahoma,sans-serif">${t}</text>`;
+function mascot(c,mood,size){const k=COL[c];const mouth=mood==='bad'?'<ellipse cx="50" cy="68" rx="5" ry="6" fill="#4A3B6B"/>':'<path d="M40 62 Q50 74 60 62" stroke="#4A3B6B" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ return`<svg viewBox="0 0 100 100" ${size?`width="${size}" height="${size}"`:''}><path d="M18 82 Q6 50 28 28 Q50 6 74 28 Q96 50 82 82 Q50 94 18 82Z" fill="${k[0]}" stroke="${k[1]}" stroke-width="4"/><ellipse cx="38" cy="26" rx="10" ry="5" fill="#fff" opacity=".55"/><circle cx="37" cy="50" r="5" fill="#4A3B6B"/><circle cx="63" cy="50" r="5" fill="#4A3B6B"/><circle cx="35.5" cy="48" r="1.8" fill="#fff"/><circle cx="61.5" cy="48" r="1.8" fill="#fff"/><ellipse cx="28" cy="62" rx="7" ry="4.5" fill="#FF8FB1" opacity=".6"/><ellipse cx="72" cy="62" rx="7" ry="4.5" fill="#FF8FB1" opacity=".6"/>${mouth}</svg>`}
+/* ---------- state ---------- */
+const KEY='hamneshti-city-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||typeof S!=='object')S={name:'',q:{},cur:0,screen:'start',ms:0};
+let last=Date.now();
+function tick(){const n=Date.now();S.ms+=Math.min(n-last,30000);last=n}
+function save(){tick();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+setInterval(()=>{if(S.screen==='q'||S.screen==='lesson')save();else last=Date.now()},5000);
+const STG=[
+ {t:'قطار تبدیل‌ها',c:2,e:'🚂'},{t:'آینه جادویی',c:4,e:'🪞'},{t:'جفت‌های گمشده',c:0,e:'🧩'},{t:'کارخانه کاشی‌سازی',c:5,e:'🏭'},{t:'قصر هم‌نهشتی',c:3,e:'🏰'}];
+const QS=[];
+function Q(stage,type,title,build){QS.push({stage,type,title,build,id:QS.length})}
+/* ---------- interaction helpers ---------- */
+function drag(chip,zones,onDrop){
+ chip.addEventListener('pointerdown',e=>{e.preventDefault();const r=chip.getBoundingClientRect();const g=chip.cloneNode(true);g.classList.add('drag');g.style.width=r.width+'px';document.body.append(g);chip.style.opacity='.3';
+  const inside=(ev,z)=>{const b=z.getBoundingClientRect();return ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom};
+  const mv=ev=>{g.style.left=(ev.clientX-r.width/2)+'px';g.style.top=(ev.clientY-r.height/2)+'px';zones.forEach(z=>z.classList.toggle('over',inside(ev,z)))};
+  mv(e);
+  const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);g.remove();chip.style.opacity='1';const z=zones.find(z=>inside(ev,z));zones.forEach(z=>z.classList.remove('over'));if(z)onDrop(chip,z)};
+  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)})}
+function svgPt(svgEl,e){const pt=svgEl.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svgEl.getScreenCTM().inverse())}
+/* single-answer pick: items [{html|text, ok, msg}] */
+function single(area,items,ctl,msg){const box=h('div',{class:'opts'});
+ items.forEach(it=>{const b=h('button',{class:'pick',type:'button',html:it.html||''});if(it.text)b.append(it.text);
+  b.addEventListener('click',()=>{if(it.ok){b.classList.add('good');ctl.ok()}else{b.classList.add('badc');ctl.bad(it.msg||msg)}});box.append(b)});
+ area.append(box)}
+/* multi-select with check button */
+function multi(area,items,okSet,ctl,msgs){const box=h('div',{class:'opts'});const sel=new Set();
+ items.forEach((html,i)=>{const b=h('button',{class:'pick',type:'button',html});b.addEventListener('click',()=>{if(sel.has(i)){sel.delete(i);b.classList.remove('sel')}else{sel.add(i);b.classList.add('sel')}});box.append(b)});
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی پاسخ');
+ chk.addEventListener('click',()=>{if(!sel.size){ctl.bad('هنوز هیچ شکلی را انتخاب نکرده‌ای. شکل‌هایی را که با شکل نمونه هم‌نهشت‌اند لمس کن.');return}
+  const miss=[...okSet].filter(i=>!sel.has(i)).length,extra=[...sel].filter(i=>!okSet.has(i)).length;
+  if(!miss&&!extra)ctl.ok();else ctl.bad(extra?msgs.extra:msgs.miss)});
+ area.append(box,h('div',{class:'row'},chk))}
+/* several groups of choices that all must be right: groups [{label, opts:[..], ans:i, why}] */
+function groups(area,gs,ctl){const got=gs.map(()=>-1);
+ gs.forEach((g,gi)=>{const box=h('div',{class:'opts'});box.style.gridTemplateColumns='repeat(auto-fit,minmax(66px,1fr))';
+  g.opts.forEach((o,oi)=>{const b=h('button',{class:'pick',type:'button'},o);b.addEventListener('click',()=>{got[gi]=oi;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel')});box.append(b)});
+  area.append(h('div',{class:'range-lbl'},g.label),box)});
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی پاسخ');
+ chk.addEventListener('click',()=>{if(got.includes(-1)){ctl.bad('به همهٔ پرسش‌ها پاسخ بده، بعد بررسی کن.');return}
+  const bad=gs.filter((g,i)=>got[i]!==g.ans);if(!bad.length)ctl.ok();else ctl.bad(bad[0].why)});
+ area.append(h('div',{class:'row'},chk))}
+/* ================= مرحله ۱: قطار تبدیل‌ها ================= */
+const TN={t:'انتقال',r:'تقارن (بازتاب)',d:'دوران'};
+const EX={t:'در انتقال، شکل بدون چرخیدن و برگشتن فقط جابه‌جا می‌شود.',r:'در تقارن (بازتاب)، شکل مثل تصویر در آینه برمی‌گردد و چپ و راستش عوض می‌شود.',d:'در دوران، شکل حول یک نقطه می‌چرخد.'};
+const tt=ans=>['t','r','d'].map(k=>({text:TN[k],ok:k===ans,msg:'دوباره نگاه کن. '+EX[ans]}));
+const sp='calcMode="spline" keyTimes="0;.5;1" keySplines=".5 0 .5 1;.5 0 .5 1" repeatCount="indefinite"';
+Q(0,'مشاهده و تشخیص','شکل در حال حرکت است. این چه تبدیلی است؟',(a,c)=>{
+ a.append(h('div',{html:svg('0 0 320 170',`<line x1="30" y1="150" x2="290" y2="150" stroke="#D9CCF5" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/><g><animateTransform attributeName="transform" type="translate" values="70 80;250 80;70 80" dur="3.4s" ${sp}/>${SH(F,1,{})}</g>`)}),h('p',{class:'muted center'},'به حرکت شکل دقت کن: آیا می‌چرخد یا برمی‌گردد؟'));
+ single(a,tt('t'),c)});
+Q(0,'مشاهده و تشخیص','شکل مقابل یک خط نقطه‌چین دارد و جلوی چشمت برمی‌گردد. نام این تبدیل چیست؟',(a,c)=>{
+ a.append(h('div',{html:svg('0 0 320 170',`<line x1="160" y1="8" x2="160" y2="162" stroke="#A98BEB" stroke-width="4" stroke-dasharray="8 8"/><g transform="translate(160 85)"><g><animateTransform attributeName="transform" type="scale" values="1 1;-1 1;1 1" dur="3.4s" ${sp}/>${SH(F,2,{x:-62})}</g></g>`)}));
+ single(a,tt('r'),c)});
+Q(0,'مشاهده و تشخیص','شکل دور نقطهٔ قرمز حرکت می‌کند. این حرکت چه نام دارد؟',(a,c)=>{
+ a.append(h('div',{html:svg('0 0 320 190',`<circle cx="160" cy="100" r="52" fill="none" stroke="#E5DDF3" stroke-width="3" stroke-dasharray="3 9"/><g transform="translate(160 100)"><g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="5s" repeatCount="indefinite"/>${SH(HS,4,{y:-52,s:.55})}</g></g><circle cx="160" cy="100" r="7" fill="#EE6A7D" stroke="#fff" stroke-width="3"/>`)}));
+ single(a,tt('d'),c)});
+Q(0,'کشیدن و رها کردن','نام هر تبدیل را به سمت شکل مناسب بکش و رها کن.',(a,c)=>{
+ const defs=[{k:'r',o:{flip:true}},{k:'d',o:{rot:90}},{k:'t',o:{}}];const slots=[];const pairs=h('div',{class:'pairs'});
+ const arrow='<path d="M116 50H84M93 41L84 50L93 59" stroke="#7B6C9C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+ defs.forEach(d=>{const s=h('div',{class:'slot','data-k':d.k},'؟');slots.push(s);
+  pairs.append(h('div',{class:'pair'},h('div',{html:mini('0 0 200 100',SH(F,0,{x:158,y:50,s:.8})+arrow+SH(F,2,Object.assign({x:42,y:50,s:.8},d.o)))}),s))});
+ const tray=h('div',{class:'row'});
+ ['t','r','d'].forEach(k=>{const ch=h('div',{class:'chip',role:'button','data-k':k},TN[k]);tray.append(ch);drag(ch,slots,(chp,z)=>{z.textContent=TN[chp.dataset.k];z.dataset.v=chp.dataset.k;z.classList.add('filled')})});
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی پاسخ');
+ chk.addEventListener('click',()=>{if(slots.some(s=>!s.dataset.v)){c.bad('همهٔ جاها را پر کن.');return}
+  const w=slots.find(s=>s.dataset.v!==s.dataset.k);if(!w)c.ok();else c.bad('یکی از برچسب‌ها درست نیست. '+EX[w.dataset.k])});
+ a.append(h('div',{class:'muted center'},'شکل سمت راست اولیه و شکل سمت چپ پس از تبدیل است.'),pairs,tray,h('div',{class:'row'},chk))});
+Q(0,'انتخاب شکل','شکل اول را ۹۰ درجه دوران داده‌ایم. کدام شکل نتیجهٔ این دوران است؟',(a,c)=>{
+ a.append(h('div',{html:svg('0 0 320 130',SH(F,0,{x:160,y:65,s:1}))}));
+ const o=(x)=>mini('0 0 120 120',SH(F,2,Object.assign({x:60,y:60},x)));
+ single(a,[{html:o({flip:true}),msg:'این شکل برگردانده شده است (تقارن)، نه چرخانده. در دوران، چپ و راست شکل عوض نمی‌شود.'},{html:o({rot:90}),ok:true},{html:o({x:60,y:60}),msg:'این شکل فقط جابه‌جا شده و نچرخیده است (انتقال).'}],c)});
+/* ================= مرحله ۲: آینه جادویی ================= */
+Q(1,'جابه‌جایی با لمس','شکل سبز را با انگشت بکش تا دقیقاً روی سایه بنشیند. (انتقال)',(a,c)=>{
+ const box=h('div');a.append(box);const pos={x:70,y:100},tg={x:245,y:105};
+ box.innerHTML=svg('0 0 320 200',ghost(F,tg)+'<g id="mv"></g>');const s=box.firstChild,g=s.querySelector('#mv');
+ const draw=()=>{g.innerHTML=SH(F,1,pos)};draw();const hint=h('p',{class:'muted center'},'شکل را لمس کن و بکش.');a.append(hint);
+ let off=null;
+ s.addEventListener('pointerdown',e=>{const p=svgPt(s,e);if(Math.hypot(p.x-pos.x,p.y-pos.y)<55){off={x:p.x-pos.x,y:p.y-pos.y};s.setPointerCapture(e.pointerId)}});
+ s.addEventListener('pointermove',e=>{if(!off)return;const p=svgPt(s,e);pos.x=Math.max(30,Math.min(290,p.x-off.x));pos.y=Math.max(45,Math.min(155,p.y-off.y));draw()});
+ const end=()=>{if(!off)return;off=null;const d=Math.hypot(pos.x-tg.x,pos.y-tg.y);if(d<16){pos.x=tg.x;pos.y=tg.y;draw();c.ok()}else if(d<45)hint.textContent='نزدیک شدی! کمی دقیق‌تر؛ شکل باید کاملاً روی سایه بنشیند.';else hint.textContent='سایه را در سمت چپ ببین و شکل را به آنجا ببر.'};
+ s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end)});
+function rotQ(a,c,tg,canFlip,tx,mx){
+ const st={rot:0,flip:false};const box=h('div');a.append(box);
+ const draw=()=>{box.innerHTML=svg('0 0 320 200',ghost(F,{x:tx,y:100,rot:tg.rot,flip:tg.flip})+SH(F,1,{x:mx,y:100,rot:st.rot,flip:st.flip}))};draw();
+ const r=h('button',{class:'btn sky',type:'button'},'⟳ چرخش ۹۰ درجه');r.addEventListener('click',()=>{st.rot=(st.rot+90)%360;draw()});
+ const row=h('div',{class:'row'},r);
+ if(canFlip){const f=h('button',{class:'btn pink',type:'button'},'↔ تقارن (برگردان)');f.addEventListener('click',()=>{st.flip=!st.flip;draw()});row.append(f)}
+ const chk=h('button',{class:'btn mint',type:'button'},'بررسی');chk.addEventListener('click',()=>{if(st.rot===tg.rot&&st.flip===tg.flip)c.ok();else c.bad(canFlip?'هنوز مثل سایه نشده. به جهت شکل دقت کن: اگر چپ و راست شکل با سایه فرق دارد، چرخش کافی نیست و باید تقارن (برگرداندن) هم بدهی.':'هنوز مثل سایه نشده. هر بار شکل ۹۰ درجه می‌چرخد؛ جهت قسمت بالای شکل را با سایه مقایسه کن.')});
+ row.append(chk);a.append(row)}
+Q(1,'چرخاندن شکل','با دکمهٔ چرخش، شکل سبز را بچرخان تا هم‌جهت با سایه شود. (دوران)',(a,c)=>rotQ(a,c,{rot:270,flip:false},false,160,160));
+Q(1,'تقارن و دوران','شکل سبز را طوری تغییر بده که مثل سایهٔ سمت چپ شود. می‌توانی بچرخانی یا برگردانی.',(a,c)=>rotQ(a,c,{rot:0,flip:true},true,235,85));
+Q(1,'هم‌نهشت هستند؟','آیا این دو شکل هم‌نهشت‌اند؟',(a,c)=>{
+ a.append(h('div',{html:svg('0 0 320 190',SH(F,0,{x:80,y:95,s:.9})+SH(F,2,{x:225,y:95,s:1.5,rot:90}))}),h('p',{class:'muted center'},'دو شکل هم‌نهشت‌اند اگر بتوان یکی را با انتقال، دوران یا تقارن دقیقاً بر دیگری منطبق کرد.'));
+ single(a,[{text:'بله، هم‌نهشت‌اند',msg:'اندازهٔ دو شکل فرق دارد؛ شکل دوم بزرگ‌تر است. با انتقال، دوران یا تقارن اندازهٔ شکل عوض نمی‌شود، پس این دو بر هم منطبق نمی‌شوند.'},{text:'نه، هم‌نهشت نیستند',ok:true}],c)});
+Q(1,'کدام هم‌نهشت است؟','کدام شکل با شکل نمونه هم‌نهشت است؟',(a,c)=>{
+ a.append(h('div',{html:svg('0 0 320 130',SH(HS,3,{x:160,y:65}))}));
+ const o=x=>mini('0 0 130 130',SH(HS,2,Object.assign({x:65,y:65},x)));
+ single(a,[{html:o({s:1.4}),msg:'این شکل بزرگ‌تر است؛ اندازه‌هایش با شکل نمونه برابر نیست.'},{html:o({rot:90,flip:true}),ok:true},{html:o({sx:.6}),msg:'این شکل باریک‌تر شده است؛ ضلع‌هایش با ضلع‌های متناظر در شکل نمونه برابر نیست.'}],c)});
+/* ================= مرحله ۳: جفت‌های گمشده ================= */
+const TRI=[[0,60],[80,60],[20,0]],ANG=[72,45,63],SIDV=[8,8.5,6.3];
+const dn=n=>fa(String(n).replace('.','٫'));
+const PGn=(p,c)=>`<polygon class="clayshape" points="${pstr(p)}" fill="${COL[c][0]}" stroke="${COL[c][1]}" stroke-width="3" stroke-linejoin="round"/>`;
+function annot(p,names,o){const n=p.length,g=[p.reduce((s,a)=>s+a[0],0)/n,p.reduce((s,a)=>s+a[1],0)/n];
+ const dir=(q,k)=>{const dx=q[0]-g[0],dy=q[1]-g[1],l=Math.hypot(dx,dy)||1;return[dx/l*k,dy/l*k]};let s='';
+ p.forEach((q,i)=>{const[dx,dy]=dir(q,20);s+=txt(q[0]+dx,q[1]+dy+6,names[i],18);
+  if(o.ang){const[ax,ay]=dir(q,-31);s+=txt(q[0]+ax,q[1]+ay+4,dn(o.ang[i])+'°',13.5,'#7B6C9C')}
+  const r=p[(i+1)%n],m=[(q[0]+r[0])/2,(q[1]+r[1])/2];
+  if(o.sid){const[sx,sy]=dir(m,14);s+=txt(m[0]+sx,m[1]+sy+4,dn(o.sid[i]),14,'#7B6C9C')}
+  if(o.tapS)s+=`<line class="sd" data-i="${i}" x1="${q[0]}" y1="${q[1]}" x2="${r[0]}" y2="${r[1]}" stroke="rgba(255,200,60,.0)" stroke-width="22" stroke-linecap="round" style="cursor:pointer"/>`;
+  if(o.tapV)s+=`<circle class="vt" data-i="${i}" cx="${q[0]}" cy="${q[1]}" r="13" fill="#fff" fill-opacity=".85" stroke="#A98BEB" stroke-width="3" style="cursor:pointer"/>`});
+ return s}
+function figTwo(P1,N1,o1,P2,N2,o2,c1,c2){return svg('0 0 360 200',PGn(P1,c1||0)+annot(P1,N1,o1||{})+PGn(P2,c2||2)+annot(P2,N2,o2||{}))}
+const T1=()=>xf(TRI,{x:268,y:102,s:1.2}),T2=()=>xf(TRI,{x:92,y:102,rot:200,flip:true,s:1.2});
+const N2=['F','D','E'];
+function tapFig(box,sel,ans,c,msg){const els=[...box.querySelectorAll(sel)];els.forEach(e=>e.addEventListener('click',()=>{const i=+e.dataset.i;
+ if(sel==='.sd'){e.setAttribute('stroke','rgba(255,200,60,.9)')}else{e.setAttribute('fill','#FFE59A')}
+ if(i===ans)c.ok();else c.bad(msg)}))}
+Q(2,'رأس‌های متناظر','دو مثلث هم‌نهشت‌اند. روی رأسی در مثلث دوم (سمت چپ) بزن که متناظر با رأس A است.',(a,c)=>{
+ const b=h('div',{html:figTwo(T1(),['A','B','C'],{sid:SIDV},T2(),N2,{sid:SIDV,tapV:1})});a.append(b,h('p',{class:'muted center'},'عددها طول ضلع‌ها هستند. ضلع‌های متناظر برابرند.'));
+ tapFig(b,'.vt',0,c,'رأس‌های متناظر جای یکسانی دارند. رأس A بین دو ضلع ۸ و ۶٫۳ است؛ در مثلث دوم رأسی را پیدا کن که بین همین دو ضلع باشد.')});
+Q(2,'ضلع‌های متناظر','روی ضلعی در مثلث دوم بزن که متناظر با ضلع AB است.',(a,c)=>{
+ const b=h('div',{html:figTwo(T1(),['A','B','C'],{ang:ANG},T2(),N2,{ang:ANG,tapS:1})});a.append(b,h('p',{class:'muted center'},'عددها اندازهٔ زاویه‌ها هستند. زاویه‌های متناظر برابرند.'));
+ tapFig(b,'.sd',0,c,'ضلع AB بین زاویه‌های ۷۲° و ۴۵° قرار دارد. در مثلث دوم ضلعی را پیدا کن که بین همین دو زاویهٔ برابر باشد.')});
+Q(2,'زاویه‌های متناظر','با توجه به شکل، به هر دو پرسش پاسخ بده.',(a,c)=>{
+ a.append(h('div',{html:figTwo(T1(),['A','B','C'],{ang:ANG},T2(),N2,{})}));
+ groups(a,[{label:'زاویهٔ E با کدام زاویهٔ مثلث اول متناظر است؟',opts:['⁦∠A⁩','⁦∠B⁩','⁦∠C⁩'],ans:2,why:'مثلث دوم را در ذهنت بچرخان و برگردان تا روی مثلث اول بنشیند. رأس E روی رأس C می‌نشیند، پس ⁦∠E⁩ متناظر با ⁦∠C⁩ است.'},
+  {label:'اندازهٔ ⁦∠E⁩ چند درجه است؟',opts:['۴۵°','۶۳°','۷۲°'],ans:1,why:'زاویه‌های متناظر در شکل‌های هم‌نهشت برابرند. ⁦∠E⁩ متناظر با ⁦∠C⁩ است و ⁦∠C⁩ برابر ۶۳° است.'}],c)});
+Q(2,'نمادگذاری هم‌نهشتی','مثلث‌ها هم‌نهشت‌اند. حرف‌های مثلث دوم را به ترتیب رأس‌های متناظر بکش و جمله را کامل کن.',(a,c)=>{
+ a.append(h('div',{html:figTwo(T1(),['A','B','C'],{ang:ANG},T2(),N2,{ang:ANG})}));
+ const f=h('div',{class:'row',dir:'ltr',style:'font-size:1.6rem;font-weight:900;gap:8px'},'△ABC ≅ △');const slots=[0,1,2].map(()=>h('div',{class:'slot'},'؟'));slots.forEach(s=>f.append(s));
+ const tray=h('div',{class:'row'});['D','E','F'].forEach(L=>{const ch=h('div',{class:'chip',role:'button'},L);tray.append(ch);drag(ch,slots,(chp,z)=>{z.textContent=chp.textContent;z.classList.add('filled')})});
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی پاسخ');chk.addEventListener('click',()=>{const v=slots.map(s=>s.textContent).join('');
+  if(v.length!==3||v.includes('؟')){c.bad('هر سه جای خالی را پر کن.');return}
+  if(v==='FDE')c.ok();else c.bad('ترتیب نوشتن رأس‌ها مهم است: رأس‌های متناظر باید در یک جایگاه نوشته شوند. اول رأس متناظر با A، بعد متناظر با B و سپس متناظر با C. زاویه‌های برابر را کنار هم بگذار.')});
+ a.append(f,tray,h('div',{class:'row'},chk))});
+Q(2,'چهارضلعی‌های هم‌نهشت','دو چهارضلعی ABCD و EFGH هم‌نهشت‌اند (⁦ABCD ≅ EFGH⁩). به پرسش‌ها پاسخ بده.',(a,c)=>{
+ const QD=[[0,0],[100,12],[84,76],[8,64]],P1=xf(QD,{x:268,y:100,s:1.1}),P2=xf(QD,{x:92,y:100,rot:25,flip:true,s:1.1});
+ a.append(h('div',{html:figTwo(P1,['A','B','C','D'],{sid:[4,6,5,7],ang:[70,100,80,110]},P2,['E','F','G','H'],{})}));
+ groups(a,[{label:'طول ضلع EF چند است؟',opts:[4,5,6,7].map(fa),ans:0,why:'EF متناظر با AB است، چون E متناظر با A و F متناظر با B است. ضلع‌های متناظر برابرند.'},
+  {label:'طول ضلع GH چند است؟',opts:[4,5,6,7].map(fa),ans:1,why:'GH متناظر با CD است (G با C و H با D). طول CD را در شکل ببین.'},
+  {label:'اندازهٔ ⁦∠F⁩ چند درجه است؟',opts:['۷۰°','۸۰°','۱۰۰°','۱۱۰°'],ans:2,why:'⁦∠F⁩ متناظر با ⁦∠B⁩ است و زاویه‌های متناظر برابرند.'}],c)});
+/* ================= مرحله ۴: کارخانه کاشی‌سازی ================= */
+const LT=[[0,0],[50,0],[50,32],[32,32],[32,50],[0,50]];
+const lm=(pts,c,o)=>mini('0 0 110 110',SH(pts,c,Object.assign({x:55,y:55},o)));
+Q(3,'تشخیص در طرح','کاشی‌های هم‌نهشت با کاشی نمونه را پیدا کن. همهٔ آن‌ها را لمس کن و بعد «بررسی» را بزن.',(a,c)=>{
+ a.append(h('div',{html:svg('0 0 320 110',SH(LS,5,{x:160,y:55}))}));
+ multi(a,[lm(LS,2,{s:1.4}),lm(LS,2,{rot:90}),lm(LT,2,{}),lm(LS,2,{rot:180,flip:true}),lm([[0,0],[44,0],[44,44],[0,44]],2,{}),lm(LS,2,{})],new Set([1,3,5]),c,
+  {extra:'یکی از شکل‌های انتخاب‌شده هم‌نهشت نیست. کاشی‌هایی که بزرگ‌تر یا ضخیم‌تر هستند با نمونه فرق دارند، چون ضلع‌ها یا زاویه‌هایشان برابر نیست.',miss:'یک کاشی هم‌نهشت را از قلم انداخته‌ای. دوران‌یافته یا برگردانده‌شدهٔ کاشی نمونه هم با آن هم‌نهشت است.'})});
+Q(3,'تکمیل الگو','این طرح با انتقال ساخته شده است. کدام قطعه جای خالی را کامل می‌کند؟',(a,c)=>{
+ let t='';for(let j=0;j<2;j++)for(let i=0;i<4;i++){const o={x:200-i*58+0,y:35+j*58,s:.95};t+=(i===1&&j===1)?`<rect x="${o.x-27}" y="${o.y-27}" width="54" height="54" rx="12" fill="#FAF6FF" stroke="#A98BEB" stroke-width="3" stroke-dasharray="6 6"/>`+txt(o.x,o.y+8,'؟',24,'#A98BEB'):SH(LS,5,o)}
+ a.append(h('div',{html:svg('0 0 250 150',t)}));
+ const o=x=>lm(LS,2,x);
+ single(a,[{html:o({rot:90}),msg:'این قطعه چرخیده است، ولی در این طرح همهٔ کاشی‌ها فقط جابه‌جا شده‌اند و جهتشان یکسان است.'},{html:o({}),ok:true},{html:o({s:.6}),msg:'این قطعه کوچک‌تر است؛ اندازهٔ کاشی‌ها در طرح یکسان است.'}],c)});
+Q(3,'ساخت الگو با انتقال','کاشی‌ها را در چهار جای نوار بکش تا الگوی انتقال کامل شود. کاشی درست هم‌اندازه و هم‌جهت با کاشی اول است.',(a,c)=>{
+ const first=h('div',{class:'row',html:mini('0 0 70 70',SH(LS,5,{x:35,y:35,s:.95})),style:'width:76px;margin:auto'});
+ const slots=[0,1,2,3].map(()=>h('div',{class:'slot',style:'width:68px;height:68px;min-width:0'}));const rowS=h('div',{class:'row'},slots);
+ const tray=h('div',{class:'row'});
+ [{o:{s:.95},ok:1},{o:{s:.95},ok:1},{o:{rot:90,s:.95},ok:0},{o:{s:.95},ok:1},{o:{s:1.3},ok:0},{o:{s:.95},ok:1}].forEach(d=>{const ch=h('div',{class:'chip',role:'button','data-ok':d.ok,html:mini('0 0 70 70',SH(LS,2,Object.assign({x:35,y:35},d.o))),style:'width:78px;padding:4px'});tray.append(ch);
+  drag(ch,slots,(chp,z)=>{z.innerHTML=chp.innerHTML;z.dataset.ok=chp.dataset.ok;z.classList.add('filled')})});
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی پاسخ');chk.addEventListener('click',()=>{if(slots.some(s=>!s.dataset.ok)){c.bad('هر چهار جای نوار را پر کن.');return}
+  if(slots.every(s=>s.dataset.ok==='1'))c.ok();else c.bad('در الگوی انتقال همهٔ کاشی‌ها هم‌اندازه و هم‌جهت‌اند. کاشی چرخیده یا بزرگ‌شده در نوار جا نمی‌گیرد.')});
+ a.append(h('div',{class:'muted center'},'کاشی نمونه:'),first,rowS,tray,h('div',{class:'row'},chk))});
+Q(3,'ساخت الگو با دوران','روی هر کاشی بزن تا ۹۰ درجه بچرخد و الگوی هدف را بساز. (دوران)',(a,c)=>{
+ const cs=[[55,55],[145,55],[145,145],[55,145]],tg=[0,90,180,270],st=[0,0,0,0];
+ const cells=(rs,sc)=>cs.map((p,i)=>`<rect x="${p[0]-42}" y="${p[1]-42}" width="84" height="84" rx="14" fill="#F6F0FF"/>`+SH(LS,i%2?2:0,{x:p[0],y:p[1],rot:rs[i],s:sc})).join('');
+ a.append(h('div',{class:'muted center'},'الگوی هدف:'),h('div',{html:mini('0 0 200 200',cells(tg,.9)),style:'width:130px;margin:auto'}));
+ const b=h('div');a.append(b);const draw=()=>{b.innerHTML=svg('0 0 200 200',cells(st,.9),'style="max-height:260px;width:auto;margin:auto"')};draw();
+ b.addEventListener('click',e=>{const s=b.firstChild,p=svgPt(s,e);const i=p.y<100?(p.x<100?0:1):(p.x<100?3:2);st[i]=(st[i]+90)%360;draw()});
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی پاسخ');chk.addEventListener('click',()=>{if(st.every((v,i)=>v===tg[i]))c.ok();else c.bad('هنوز مثل الگوی هدف نیست. به جهت بازوی کوتاه هر کاشی نگاه کن؛ هر لمس، کاشی را ۹۰ درجه می‌چرخاند.')});
+ a.append(h('div',{class:'row'},chk))});
+Q(3,'قطعهٔ مناسب','در دیوار یک جای خالی هست. کدام قطعه با چرخاندن دقیقاً در آن جا می‌نشیند؟',(a,c)=>{
+ a.append(h('div',{html:svg('0 0 320 150','<rect x="30" y="10" width="260" height="130" rx="22" fill="#FFCBA8" stroke="#EE9F70" stroke-width="3"/>'+`<polygon points="${pstr(xf(LS,{x:160,y:75,rot:180,s:1.3}))}" fill="#FFF7FB" stroke="#A98BEB" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>`)}));
+ single(a,[{html:lm(LS,2,{s:1.3,rot:90}),msg:'این قطعه بزرگ‌تر است و ضلع‌هایش با ضلع‌های جای خالی برابر نیست.'},{html:lm(LT,2,{s:1.3}),msg:'بازوهای این قطعه ضخیم‌تر است؛ ضلع‌های متناظرش با ضلع‌های جای خالی برابر نیست.'},{html:lm(LS,2,{s:1.3}),ok:true}],c)});
+/* ================= مرحله ۵: قصر هم‌نهشتی ================= */
+Q(4,'مسئلهٔ ترکیبی','⁦△ABC ≅ △PQR⁩. می‌دانیم ⁦∠B⁩ = ۴۰° و ⁦AC = ۷⁩ سانتی‌متر است. به پرسش‌ها پاسخ بده.',(a,c)=>{
+ a.append(h('div',{html:figTwo(T1(),['A','B','C'],{},xf(TRI,{x:92,y:102,rot:200,flip:true,s:1.2}),['P','Q','R'],{})}),h('p',{class:'muted center'},'⁦∠B⁩ = ۴۰°   |   ⁦AC = ۷⁩'));
+ groups(a,[{label:'اندازهٔ ⁦∠Q⁩ چند درجه است؟',opts:['۴۰°','۵۰°','۷۰°','۹۰°'],ans:0,why:'در نمادگذاری ⁦△ABC ≅ △PQR⁩، رأس B در جایگاه دوم است و Q هم در جایگاه دوم؛ پس ⁦∠Q⁩ متناظر با ⁦∠B⁩ است و با آن برابر است.'},
+  {label:'طول ضلع PR چند سانتی‌متر است؟',opts:['۵','۶','۷','۹'],ans:2,why:'PR از رأس‌های اول و سوم نوشته شده، درست مثل AC. پس PR متناظر با AC و برابر با آن است.'}],c)});
+Q(4,'چهارضلعی‌ها','یک مربع و یک لوزی هر دو ضلع‌هایی به طول ۵ دارند. کدام جمله درست است؟',(a,c)=>{
+ const sq=[[0,0],[70,0],[70,70],[0,70]],rh=[[0,0],[70,0],[105,61],[35,61]];
+ a.append(h('div',{html:svg('0 0 320 130',SH(sq,0,{x:90,y:65})+SH(rh,2,{x:225,y:65})+txt(90,124,'ضلع‌ها ۵',13,'#7B6C9C')+txt(225,124,'ضلع‌ها ۵',13,'#7B6C9C'))}));
+ single(a,[{text:'هم‌نهشت‌اند، چون ضلع‌های متناظرشان برابر است.',msg:'برابر بودن ضلع‌های متناظر به‌تنهایی کافی نیست. لوزی را می‌توان خم کرد بدون اینکه طول ضلع‌ها عوض شود، ولی زاویه‌ها عوض می‌شوند.'},{text:'هم‌نهشت نیستند، چون با وجود برابری ضلع‌ها، زاویه‌هایشان برابر نیست.',ok:true},{text:'هم‌نهشت‌اند، چون هر دو چهارضلعی‌اند.',msg:'چهارضلعی بودن کافی نیست. برای هم‌نهشتی باید همهٔ ضلع‌ها و همهٔ زاویه‌های متناظر برابر باشند.'}],c)});
+Q(4,'تصویر پیچیده','در این تصویر همهٔ شکل‌های هم‌نهشت با شکل نمونه را پیدا کن و لمس کن. سپس «بررسی» را بزن.',(a,c)=>{
+ const rect=[[0,0],[60,0],[60,70],[0,70]];
+ const sc=[[HS,{rot:35},1],[HS,{s:1.35},0],[HS,{sx:.6},0],[HS,{rot:120,flip:true},1],[HS,{s:.7,rot:70},0],[HS,{rot:250},1],[rect,{rot:15},0],[HS,{sx:1.4,rot:10},0],[HS,{rot:90,flip:true},1]];
+ const sel=new Set(),ok=new Set(sc.map((x,i)=>x[2]?i:-1).filter(i=>i>=0));
+ a.append(h('div',{class:'muted center'},'شکل نمونه:'),h('div',{html:mini('0 0 100 90',SH(HS,3,{x:50,y:45,s:.95})),style:'width:110px;margin:auto'}));
+ const box=h('div');a.append(box);
+ const draw=()=>{box.innerHTML=svg('0 0 330 330',sc.map((d,i)=>{const x=55+110*(i%3),y=55+110*Math.floor(i/3);return `<rect x="${x-52}" y="${y-52}" width="104" height="104" rx="18" fill="${sel.has(i)?'#FFF3C9':'#F6F0FF'}" stroke="${sel.has(i)?'#F0C45A':'none'}" stroke-width="4"/>`+SH(d[0],d[2]?2:2,Object.assign({x,y},d[1]))}).join(''),'style="max-height:420px"')};draw();
+ box.addEventListener('click',e=>{const p=svgPt(box.firstChild,e),i=Math.floor(p.x/110)+3*Math.floor(p.y/110);if(i<0||i>8)return;sel.has(i)?sel.delete(i):sel.add(i);draw()});
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی پاسخ');chk.addEventListener('click',()=>{if(!sel.size){c.bad('هنوز شکلی انتخاب نکرده‌ای.');return}
+  const miss=[...ok].some(i=>!sel.has(i)),extra=[...sel].some(i=>!ok.has(i));
+  if(!miss&&!extra)c.ok();else c.bad(extra?'یکی از شکل‌های انتخابی هم‌نهشت نیست؛ شکل‌های بزرگ‌تر، کوچک‌تر، باریک‌تر یا با ضلع‌های متفاوت بر شکل نمونه منطبق نمی‌شوند.':'هنوز شکل هم‌نهشتی مانده است. شکل‌های چرخیده یا برگردانده‌شده را هم بررسی کن؛ آن‌ها هم با نمونه هم‌نهشت‌اند.')});
+ a.append(h('div',{class:'row'},chk))});
+Q(4,'درست یا نادرست','هر جمله را به جعبهٔ «درست» یا «نادرست» بکش.',(a,c)=>{
+ const items=[['در دو شکل هم‌نهشت، اندازهٔ زاویه‌های متناظر برابر است.',1],['برابر بودن ضلع‌های متناظر دو چهارضلعی، برای هم‌نهشتی آن‌ها کافی است.',0],['شکلی که با دوران به شکل دیگری برسد، با آن هم‌نهشت است.',1],['دو شکل هم‌نهشت حتماً باید در یک جهت قرار گرفته باشند.',0],['در ⁦△ABC ≅ △DEF⁩ رأس A متناظر با رأس D است.',1]];
+ const mk=(t,k)=>h('div',{class:'slot','data-k':k,style:'flex:1;min-width:150px;flex-direction:column;gap:8px;align-items:stretch;justify-content:flex-start;min-height:120px'},h('b',{class:'center'},t));
+ const zs=[mk('✔ درست',1),mk('✘ نادرست',0)];const zrow=h('div',{class:'row',style:'align-items:stretch'},zs);
+ const tray=h('div',{class:'stagebox'});
+ items.forEach(([t,k],i)=>{const ch=h('div',{class:'chip','data-k':k,role:'button',style:'font-size:.95rem;text-align:center;line-height:1.6;width:100%;display:flex;font-weight:700'},t);tray.append(ch);drag(ch,[...zs,tray],(chp,z)=>{z.append(chp)})});
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی پاسخ');chk.addEventListener('click',()=>{if(tray.children.length){c.bad('همهٔ جمله‌ها را در یکی از دو جعبه بگذار.');return}
+  const w=[...zs].some(z=>[...z.querySelectorAll('.chip')].some(ch=>ch.dataset.k!==z.dataset.k));if(!w)c.ok();else c.bad('دست‌کم یک جمله در جعبهٔ اشتباه است. به یاد بیاور: زاویه‌ها و ضلع‌های متناظر در شکل‌های هم‌نهشت برابرند، جهت قرار گرفتن شکل مهم نیست و برابری ضلع‌ها به‌تنهایی در چهارضلعی‌ها کافی نیست.')});
+ a.append(zrow,tray,h('div',{class:'row'},chk))});
+Q(4,'چالش نهایی','لوزی را با لغزنده طوری تغییر بده که با مربع هم‌نهشت شود. زاویه را تنظیم کن.',(a,c)=>{
+ const S=70,box=h('div');let ang=62;
+ const draw=()=>{const r=ang*Math.PI/180,rh=[[0,0],[S,0],[S+S*Math.cos(r),S*Math.sin(r)],[S*Math.cos(r),S*Math.sin(r)]],sq=[[0,0],[S,0],[S,S],[0,S]];
+  box.innerHTML=svg('0 0 320 170',SH(sq,0,{x:90,y:85})+SH(rh,2,{x:230,y:85})+txt(90,160,'مربع',14,'#7B6C9C')+txt(230,160,'لوزی',14,'#7B6C9C'))};
+ const lab=h('div',{class:'range-lbl'});const sl=h('input',{type:'range',min:'40',max:'140',step:'1',value:String(ang),'aria-label':'زاویهٔ لوزی'});
+ const upd=()=>{lab.textContent='زاویهٔ لوزی: '+fa(ang)+'°'};
+ sl.addEventListener('input',()=>{ang=+sl.value;draw();upd()});draw();upd();
+ const chk=h('button',{class:'btn mint big',type:'button'},'بررسی هم‌نهشتی');chk.addEventListener('click',()=>{if(Math.abs(ang-90)<=2)c.ok();else c.bad('ضلع‌های لوزی و مربع برابرند، ولی هنوز زاویه‌ها برابر نیست. برای هم‌نهشتی همهٔ زاویه‌های متناظر هم باید برابر باشند؛ زاویه‌های مربع چند درجه است؟')});
+ a.append(box,lab,sl,h('div',{class:'row'},chk))});
+/* ================= صفحه‌ها ================= */
+const sum=(f)=>QS.reduce((s,q)=>s+((S.q[q.id]&&S.q[q.id].done)?f(S.q[q.id]):0),0);
+const starsHTML=(n,tot)=>'<span class="stars">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat((tot||3)-n)+'</span></span>';
+function header(){const done=QS.filter(q=>S.q[q.id]&&S.q[q.id].done).length;
+ const st=Math.min(4,Math.floor(S.cur/5));
+ return h('div',{class:'top'},h('div',{class:'line'},h('span',{},S.name),h('span',{class:'pill'},'امتیاز: '+fa(sum(r=>r.pts))),h('span',{class:'pill',html:'★ '+fa(sum(r=>r.stars))})),
+  h('div',{class:'bar'},h('i',{style:'width:'+(done/QS.length*100)+'%'})),
+  h('div',{class:'line muted'},h('span',{},'مرحلهٔ '+fa(st+1)+': '+STG[st].t),h('span',{},fa(done)+' از '+fa(QS.length)+' سؤال')))}
+function house(x,y,w,hh,c,rc,eyes){const k=COL[c],r=COL[rc];const cx=x+w/2,cy=y+hh/2;
+ return`<polygon class="clayshape" points="${x-6},${y} ${cx},${y-hh*.55} ${x+w+6},${y}" fill="${r[0]}" stroke="${r[1]}" stroke-width="3" stroke-linejoin="round"/><rect class="clayshape" x="${x}" y="${y}" width="${w}" height="${hh}" rx="8" fill="${k[0]}" stroke="${k[1]}" stroke-width="3"/><circle cx="${cx-9}" cy="${cy}" r="3.6" fill="${INK}"/><circle cx="${cx+9}" cy="${cy}" r="3.6" fill="${INK}"/><path d="M${cx-6} ${cy+8} Q${cx} ${cy+15} ${cx+6} ${cy+8}" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="${cx-17}" cy="${cy+7}" rx="4" ry="2.6" fill="#FF8FB1" opacity=".6"/><ellipse cx="${cx+17}" cy="${cy+7}" rx="4" ry="2.6" fill="#FF8FB1" opacity=".6"/>`}
+function cityArt(){return`<svg viewBox="0 0 360 230" style="display:block;width:100%;height:auto;border-radius:26px"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEBFF"/><stop offset="1" stop-color="#FFEFF7"/></linearGradient></defs><rect width="360" height="230" fill="url(#sk)"/>
+<circle cx="52" cy="46" r="24" fill="#FFE59A" stroke="#F0C45A" stroke-width="3"/><ellipse cx="290" cy="40" rx="34" ry="14" fill="#fff"/><ellipse cx="312" cy="34" rx="22" ry="12" fill="#fff"/><ellipse cx="130" cy="30" rx="26" ry="10" fill="#fff"/>
+${SH(F,4,{x:100,y:72,s:.55,rot:-12})}${SH(F,4,{x:262,y:78,s:.55,rot:12,flip:true})}${SH(LS,5,{x:330,y:100,s:.5,rot:20})}
+<ellipse cx="180" cy="214" rx="210" ry="44" fill="#BDEFD8"/>
+${house(48,150,58,50,5,0)}${house(258,146,62,54,2,3)}
+<rect class="clayshape" x="138" y="108" width="84" height="94" rx="10" fill="#D4C2FF" stroke="#A98BEB" stroke-width="3"/><rect class="clayshape" x="118" y="92" width="36" height="110" rx="10" fill="#E3D6FF" stroke="#A98BEB" stroke-width="3"/><rect class="clayshape" x="206" y="92" width="36" height="110" rx="10" fill="#E3D6FF" stroke="#A98BEB" stroke-width="3"/>
+<polygon class="clayshape" points="114,92 136,56 158,92" fill="#FFB3C9" stroke="#E88AA8" stroke-width="3" stroke-linejoin="round"/><polygon class="clayshape" points="202,92 224,56 246,92" fill="#FFB3C9" stroke="#E88AA8" stroke-width="3" stroke-linejoin="round"/><polygon class="clayshape" points="150,108 180,66 210,108" fill="#FFE59A" stroke="#F0C45A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M164 202 V176 Q180 160 196 176 V202Z" fill="#FFCBA8" stroke="#EE9F70" stroke-width="3"/><circle cx="170" cy="138" r="4" fill="${INK}"/><circle cx="190" cy="138" r="4" fill="${INK}"/><path d="M174 148 Q180 155 186 148" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="160" cy="147" rx="5" ry="3" fill="#FF8FB1" opacity=".6"/><ellipse cx="200" cy="147" rx="5" ry="3" fill="#FF8FB1" opacity=".6"/>
+<circle cx="18" cy="170" r="16" fill="#A9E8CF" stroke="#6DC9A3" stroke-width="3"/><rect x="15" y="182" width="6" height="22" fill="#EE9F70"/><circle cx="344" cy="176" r="14" fill="#A9E8CF" stroke="#6DC9A3" stroke-width="3"/><rect x="341" y="186" width="6" height="18" fill="#EE9F70"/></svg>`}
+const LESSON=[
+ ['انتقال: شکل بدون چرخیدن و برگشتن فقط جابه‌جا می‌شود.','تقارن (بازتاب): شکل نسبت به یک خط مثل تصویر در آینه برمی‌گردد.','دوران: شکل حول یک نقطه می‌چرخد.','در این تبدیل‌ها شکل و اندازهٔ شکل تغییر نمی‌کند.'],
+ ['دو شکل را «هم‌نهشت» می‌گوییم اگر بتوان یکی را با انتقال، دوران یا تقارن (یا چند تا از آن‌ها) دقیقاً بر دیگری منطبق کرد.','شکل‌های هم‌نهشت اندازهٔ یکسان دارند؛ فقط ممکن است جا یا جهتشان فرق کند.'],
+ ['وقتی دو شکل هم‌نهشت بر هم منطبق می‌شوند، رأس‌ها، ضلع‌ها و زاویه‌هایی که روی هم می‌افتند «متناظر» نام دارند.','ضلع‌های متناظر برابرند و زاویه‌های متناظر هم برابرند.','در نمادگذاری ⁦△ABC ≅ △DEF⁩ رأس‌های متناظر به ترتیب نوشته می‌شوند: A با D، B با E و C با F.'],
+ ['در کاشی‌کاری، یک قطعه با انتقال یا دوران تکرار می‌شود و کاشی‌ها با هم هم‌نهشت‌اند.','برای پر کردن جای خالی، قطعه‌ای را انتخاب کن که با آن جا هم‌نهشت باشد.'],
+ ['برای هم‌نهشتی دو شکل، هم ضلع‌های متناظر و هم زاویه‌های متناظر باید برابر باشند.','برابر بودن ضلع‌های متناظر به‌تنهایی برای هم‌نهشتی دو چهارضلعی کافی نیست؛ مثلاً مربع و لوزی با ضلع‌های برابر.']];
+function lessonArt(i){
+ if(i===0){const ar='<path d="M84 40H60" stroke="#7B6C9C" stroke-width="3" fill="none" stroke-linecap="round"/>';const g=(o,x)=>SH(F,0,{x:x+70,y:42,s:.42})+SH(F,2,Object.assign({x:x,y:42,s:.42},o));
+  return mini('0 0 360 84',g({},40)+g({flip:true},160).replace(/x/g,'x')+g({rot:90},280))}
+ if(i===2){const A=xf(TRI,{x:260,y:75,s:.7}),B=xf(TRI,{x:100,y:75,s:.7,rot:200,flip:true});return mini('0 0 360 150',PGn(A,0)+annot(A,['A','B','C'],{})+PGn(B,2)+annot(B,['F','D','E'],{}))}
+ return''}
+function screenStart(){app.innerHTML='';
+ const card=h('div',{class:'clay stagebox'});card.append(h('div',{html:cityArt()}),h('div',{class:'center'},h('h1',{class:'title'},'شهر کوچولوی هم‌نهشت‌ها'),h('p',{class:'muted'},'ریاضی هفتم · هم‌نهشتی شکل‌ها')));
+ const has=S.name&&(Object.keys(S.q).length||S.screen!=='start');
+ const inp=h('input',{class:'input',id:'nm',type:'text',placeholder:'نام و نام خانوادگی',autocomplete:'off',maxlength:'40','aria-label':'نام و نام خانوادگی',value:S.name||''});
+ const msg=h('p',{class:'muted center',style:'min-height:1.6em;color:#EE6A7D'});
+ const go=h('button',{class:'btn pink big',type:'button'},has?'شروع دوباره':'شروع ماجراجویی');
+ go.addEventListener('click',()=>{const n=inp.value.trim().replace(/\s+/g,' ');if(n.length<3||!n.includes(' ')){msg.textContent='لطفاً نام و نام خانوادگی‌ات را کامل بنویس.';inp.focus();return}
+  S={name:n,q:{},cur:0,screen:'lesson',ms:0};last=Date.now();save();render()});
+ card.append(inp,msg);
+ if(has&&S.screen!=='final'){const cont=h('button',{class:'btn mint big',type:'button'},'ادامهٔ ماجراجویی');cont.addEventListener('click',()=>{last=Date.now();render()});card.append(h('div',{class:'row'},cont))}
+ card.append(h('div',{class:'row'},go),h('p',{class:'credit'},'طراح: فاطمه اسدی جعفری | دبیر ریاضی'));
+ app.append(card)}
+function screenLesson(){const st=Math.floor(S.cur/5);app.innerHTML='';app.append(header());
+ const card=h('div',{class:'clay stagebox lesson'});
+ card.append(h('div',{class:'row',style:'justify-content:flex-start;gap:14px'},h('div',{class:'bob',html:mascot(STG[st].c,'ok',84)}),h('div',{},h('span',{class:'qtype'},'مرحلهٔ '+fa(st+1)+' از ۵'),h('h2',{class:'qtitle',style:'font-size:1.6rem'},STG[st].t))));
+ const art=lessonArt(st);if(art)card.append(h('div',{html:art,style:'max-width:380px;margin:auto;width:100%'}));
+ card.append(h('ul',{},LESSON[st].map(t=>h('li',{},t))));
+ const b=h('button',{class:'btn pink big',type:'button'},'برویم سراغ سؤال‌ها');b.addEventListener('click',()=>{showQ()});card.append(h('div',{class:'row'},b));app.append(card)}
+const PRAISE=['آفرین! عالی بود!','درست گفتی! ستاره‌ات را بگیر!','احسنت! شهر داره قشنگ‌تر می‌شه!','دمت گرم! ذهن هندسی‌ات می‌درخشد!','کار درست انجام دادی!'];
+function showQ(){const q=QS[S.cur];S.screen='q';const rec=S.q[q.id]||(S.q[q.id]={w:0,done:false,pts:0,stars:0});
+ if(rec.done){goNext();return}save();app.innerHTML='';let hd=header();app.append(hd);
+ const card=h('div',{class:'clay stagebox'});const area=h('div',{class:'stagebox'}),fb=h('div');let locked=false;
+ card.append(h('div',{class:'row',style:'justify-content:space-between'},h('span',{class:'qtype'},q.type),h('span',{class:'muted'},'سؤال '+fa(q.id%5+1)+' از ۵ · تا ۱۰ امتیاز')),h('div',{class:'qtitle'},q.title),area,fb);app.append(card);
+ const ctl={ok(){if(locked)return;locked=true;rec.done=true;rec.pts=rec.w===0?10:rec.w===1?6:3;rec.stars=rec.w===0?3:rec.w===1?2:1;save();area.style.pointerEvents='none';
+   const nb=h('button',{class:'btn mint',type:'button'},S.cur%5===4?'پایان مرحله':'سؤال بعدی');nb.addEventListener('click',goNext);
+   fb.innerHTML='';fb.append(h('div',{class:'fb ok'},h('div',{html:mascot(1,'ok')}),h('div',{style:'flex:1'},h('div',{},PRAISE[Math.floor(Math.random()*PRAISE.length)]),h('div',{html:starsHTML(rec.stars)+' &nbsp; +'+fa(rec.pts)+' امتیاز'}))),h('div',{class:'row',style:'margin-top:12px'},nb));
+   const nh=header();hd.replaceWith(nh);hd=nh;fb.scrollIntoView({behavior:'smooth',block:'nearest'})},
+  bad(msg){if(locked)return;locked=true;rec.w++;save();area.style.pointerEvents='none';const rb=h('button',{class:'btn pink',type:'button'},'تلاش دوباره');rb.addEventListener('click',mount);
+   fb.innerHTML='';fb.append(h('div',{class:'fb no'},h('div',{html:mascot(0,'bad')}),h('div',{style:'flex:1'},msg||'درست نبود، دوباره امتحان کن.')),h('div',{class:'row',style:'margin-top:12px'},rb));fb.scrollIntoView({behavior:'smooth',block:'nearest'})}};
+ function mount(){area.innerHTML='';fb.innerHTML='';area.style.pointerEvents='';locked=false;q.build(area,ctl)}
+ mount();window.scrollTo({top:0})}
+function goNext(){if(S.cur%5===4){S.screen='end'}else{S.cur++;S.screen='q'}save();render()}
+function screenEnd(){const st=Math.floor(S.cur/5);app.innerHTML='';app.append(header());const qs=QS.filter(q=>q.stage===st).map(q=>S.q[q.id]);
+ const pts=qs.reduce((s,r)=>s+r.pts,0),sr=qs.reduce((s,r)=>s+r.stars,0);
+ const card=h('div',{class:'clay stagebox center'});
+ card.append(h('div',{class:'bob',html:mascot(STG[st].c,'ok',96),style:'margin:auto'}),h('h2',{class:'qtitle',style:'font-size:1.5rem'},'مرحلهٔ «'+STG[st].t+'» تمام شد!'),h('div',{html:starsHTML(sr,15),style:'font-size:1.1rem'}),h('div',{class:'stat'},h('div',{html:'<b>'+fa(pts)+'</b>امتیاز از ۵۰'}),h('div',{html:'<b>'+fa(sr)+'</b>ستاره از ۱۵'})));
+ qs.forEach((r,i)=>card.append(h('div',{class:'stgrow'},h('span',{},'سؤال '+fa(i+1)),h('span',{html:starsHTML(r.stars)}),h('span',{},fa(r.pts)+' امتیاز'))));
+ const b=h('button',{class:'btn pink big',type:'button'},st===4?'دیدن نتیجهٔ نهایی':'مرحلهٔ بعد');b.addEventListener('click',()=>{if(st===4){S.screen='final'}else{S.cur++;S.screen='lesson'}save();render()});
+ card.append(h('div',{class:'row'},b));app.append(card);window.scrollTo({top:0})}
+function screenFinal(){tick();app.innerHTML='';const tot=sum(r=>r.pts),stars=sum(r=>r.stars),wrong=QS.reduce((s,q)=>s+(S.q[q.id]?S.q[q.id].w:0),0),right=QS.length;
+ const pct=Math.round(right/(right+wrong)*100),sec=Math.round(S.ms/1000),tm=fa(String(Math.floor(sec/60)).padStart(2,'0'))+':'+fa(String(sec%60).padStart(2,'0'));
+ const msg=pct>=90?'شگفت‌انگیز بود! تو شهردار افتخاری شهر هم‌نهشت‌ها هستی. هم‌نهشتی را عالی یاد گرفته‌ای.':pct>=70?'خیلی خوب بود! بیشتر مفهوم‌های هم‌نهشتی را درست متوجه شده‌ای. با یک دور دیگر، کامل می‌شوی.':pct>=50?'تلاش خوبی کردی! پیشنهاد می‌کنم دوباره به درس برگردی و مرحله‌هایی را که اشتباه داشتی تکرار کنی.':'ماجراجویی را تمام کردی و این خودش عالی است! کتاب را دوباره مرور کن و بازی را یک بار دیگر انجام بده؛ حتماً بهتر می‌شود.';
+ const card=h('div',{class:'clay stagebox center'});
+ card.append(h('div',{html:cityArt()}),h('h1',{class:'title',style:'font-size:1.7rem'},'آفرین، '+S.name+'!'),h('p',{},msg),
+  h('div',{class:'stat'},h('div',{html:'<b>'+fa(tot)+'</b>امتیاز کل از ۲۵۰'}),h('div',{html:'<b>'+fa(right)+'</b>پاسخ درست'}),h('div',{html:'<b>'+fa(wrong)+'</b>پاسخ نادرست'}),h('div',{html:'<b>'+fa(pct)+'٪</b>درصد موفقیت'}),h('div',{html:'<b>'+tm+'</b>مدت بازی'}),h('div',{html:'<b>'+fa(stars)+'</b>ستاره از ۷۵'})),
+  h('div',{html:starsHTML(Math.round(stars/75*5),5),style:'font-size:1.5rem'}));
+ STG.forEach((s,i)=>{const p=QS.filter(q=>q.stage===i).reduce((t,q)=>t+(S.q[q.id]?S.q[q.id].pts:0),0);card.append(h('div',{class:'stgrow'},h('span',{},'مرحلهٔ '+fa(i+1)+': '+s.t),h('span',{},fa(p)+' از ۵۰')))});
+ const again=h('button',{class:'btn pink big',type:'button'},'بازی دوباره');again.addEventListener('click',()=>{S={name:S.name,q:{},cur:0,screen:'lesson',ms:0};last=Date.now();save();render()});
+ card.append(h('div',{class:'row'},again),h('p',{class:'credit'},'فاطمه اسدی جعفری | دبیر ریاضی'));app.append(card);window.scrollTo({top:0})}
+function render(){if(!S.name&&S.screen!=='start')S.screen='start';
+ switch(S.screen){case'lesson':screenLesson();break;case'q':showQ();break;case'end':screenEnd();break;case'final':screenFinal();break;default:screenStart()}}
+window.addEventListener('pagehide',save);
+if(!(S.cur>=0&&S.cur<QS.length))S.cur=0;
+render();
+})();
+</script>
+
+</body></html>
